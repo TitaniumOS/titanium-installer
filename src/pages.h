@@ -16,7 +16,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::ui {
+namespace titanium::ui {
 class BusyIndicator;
 class DropDownPopup;
 class ListView;
@@ -45,7 +45,7 @@ protected:
 
 private:
     Card* m_card;
-    cutefish::ui::ListView* m_list;
+    titanium::ui::ListView* m_list;
     size_t m_selected = 0;
     bool m_scrolled = false;
 };
@@ -90,12 +90,12 @@ private:
     double tileHeight() const;
     double listHeight() const;
 
-    cutefish::ui::View* m_row;
+    titanium::ui::View* m_row;
     std::vector<Tile*> m_tiles;
     Card* m_card;
-    cutefish::ui::ListView* m_list;
-    cutefish::ui::BusyIndicator* m_busy;
-    cutefish::ui::Label* m_message;
+    titanium::ui::ListView* m_list;
+    titanium::ui::BusyIndicator* m_busy;
+    titanium::ui::Label* m_message;
     std::vector<DiskInfo> m_disks;
     int m_selected = -1;
     bool m_loading = true;
@@ -129,27 +129,27 @@ private:
 
     struct Field
     {
-        cutefish::ui::Label* caption;
-        cutefish::ui::TextField* field;
+        titanium::ui::Label* caption;
+        titanium::ui::TextField* field;
     };
 
     Field addField(const std::string& caption);
-    cutefish::ui::TextField* addTextField();
+    titanium::ui::TextField* addTextField();
     void choosePicture();
     std::string problem() const;
     void changed();
 
     // Null without pictures to choose from.
     AccountPicture* m_picture = nullptr;
-    std::unique_ptr<cutefish::ui::DropDownPopup> m_picker;
+    std::unique_ptr<titanium::ui::DropDownPopup> m_picker;
     PictureGrid* m_grid = nullptr;
     Form* m_card;
     Field m_fullName;
     Field m_userName;
     Field m_hostName;
     Field m_password;
-    cutefish::ui::TextField* m_confirm;
-    cutefish::ui::Label* m_message;
+    titanium::ui::TextField* m_confirm;
+    titanium::ui::Label* m_message;
     bool m_userNameEdited = false;
     bool m_hostNameEdited = false;
 };
@@ -179,10 +179,10 @@ private:
     void select(int index);
     void filter();
 
-    cutefish::ui::SearchField* m_search;
+    titanium::ui::SearchField* m_search;
     Card* m_card;
-    cutefish::ui::ListView* m_list;
-    cutefish::ui::Label* m_empty;
+    titanium::ui::ListView* m_list;
+    titanium::ui::Label* m_empty;
     std::vector<TimeZone> m_zones;
     std::vector<size_t> m_shown;
     int m_selected = -1;
@@ -229,10 +229,10 @@ protected:
     void layoutContent() override;
 
 private:
-    cutefish::ui::ProgressBar* m_bar;
-    cutefish::ui::Label* m_stageText;
+    titanium::ui::ProgressBar* m_bar;
+    titanium::ui::Label* m_stageText;
     // Where the window's buttons are on the other pages.
-    cutefish::ui::Label* m_hint;
+    titanium::ui::Label* m_hint;
     std::string m_stage;
     double m_fraction = 0;
 };
@@ -251,8 +251,8 @@ protected:
     void layoutContent() override;
 
 private:
-    void setBadge(const char* glyph, cutefish::ui::Color color);
+    void setBadge(const char* glyph, titanium::ui::Color color);
 
     Card* m_card;
-    cutefish::ui::Label* m_error;
+    titanium::ui::Label* m_error;
 };

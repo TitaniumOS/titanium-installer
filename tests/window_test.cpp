@@ -12,7 +12,7 @@
 
 #include <gtest/gtest.h>
 
-using namespace cutefish;
+using namespace titanium;
 
 static void findFields(ui::View* view, std::vector<ui::TextField*>& fields)
 {

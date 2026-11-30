@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::ui {
+namespace titanium::ui {
 class BusyIndicator;
 class ConfirmDialog;
 class DialogButton;
@@ -61,13 +61,13 @@ public:
     // As if edited into this, for tests.
     void setPlanForCapture(installer::PartitionPlan plan);
     // For tests: the dialog Add…, Edit… or New Partition Table opens, open.
-    cutefish::ui::Window* openAddDialogForCapture();
-    cutefish::ui::Window* openEditDialogForCapture();
-    cutefish::ui::Window* openNewTableDialogForCapture();
+    titanium::ui::Window* openAddDialogForCapture();
+    titanium::ui::Window* openEditDialogForCapture();
+    titanium::ui::Window* openNewTableDialogForCapture();
     bool isComplete() const;
 
     // The dialogs open over this window.
-    void setWindow(cutefish::ui::Window* window) { m_window = window; }
+    void setWindow(titanium::ui::Window* window) { m_window = window; }
 
     std::function<void()> onChanged;
 
@@ -97,20 +97,20 @@ private:
     std::vector<Entry> m_entries;
     int m_selected = -1;
     bool m_loading = true;
-    cutefish::ui::Window* m_window = nullptr;
-    std::unique_ptr<cutefish::ui::DialogWindow> m_dialog;
-    std::unique_ptr<cutefish::ui::ConfirmDialog> m_confirm;
+    titanium::ui::Window* m_window = nullptr;
+    std::unique_ptr<titanium::ui::DialogWindow> m_dialog;
+    std::unique_ptr<titanium::ui::ConfirmDialog> m_confirm;
 
     PartitionBar* m_bar;
     Card* m_card;
-    cutefish::ui::ListView* m_list;
-    cutefish::ui::BusyIndicator* m_busy;
-    cutefish::ui::DialogButton* m_newTable;
-    cutefish::ui::DialogButton* m_add;
-    cutefish::ui::DialogButton* m_edit;
-    cutefish::ui::DialogButton* m_delete;
-    std::vector<cutefish::ui::Label*> m_headers;
-    cutefish::ui::Label* m_message;
+    titanium::ui::ListView* m_list;
+    titanium::ui::BusyIndicator* m_busy;
+    titanium::ui::DialogButton* m_newTable;
+    titanium::ui::DialogButton* m_add;
+    titanium::ui::DialogButton* m_edit;
+    titanium::ui::DialogButton* m_delete;
+    std::vector<titanium::ui::Label*> m_headers;
+    titanium::ui::Label* m_message;
 };
 
 // What a mount point is shown as: "/ (system)", "Swap".

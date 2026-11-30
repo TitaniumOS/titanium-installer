@@ -16,7 +16,7 @@
 #include <thread>
 #include <vector>
 
-// org.cutefish.Installer: lists the disks the live system can go on and
+// org.titanium.Installer: lists the disks the live system can go on and
 // installs it on one, for an active local session without a password. Works
 // only from a live medium.
 class InstallerService
@@ -32,7 +32,7 @@ public:
     explicit InstallerService(Settings settings);
     ~InstallerService();
 
-    bool exportTo(cutefish::base::dbus::Connection* bus);
+    bool exportTo(titanium::base::dbus::Connection* bus);
 
     std::vector<Disk> disks() const;
 
@@ -40,8 +40,8 @@ public:
     std::function<void()> onIdle;
 
 private:
-    void getLayout(cutefish::base::dbus::MethodCall& call);
-    void install(cutefish::base::dbus::MethodCall& call);
+    void getLayout(titanium::base::dbus::MethodCall& call);
+    void install(titanium::base::dbus::MethodCall& call);
     // Empty when the options can be installed; the partitions to make go
     // into `plan`.
     std::string checkOptions(const installer::Options& options, installer::PartitionPlan* plan) const;
@@ -49,11 +49,11 @@ private:
     void finished(const std::string& error);
 
     Settings m_settings;
-    cutefish::base::Timer m_idleTimer;
-    cutefish::base::dbus::Connection* m_bus = nullptr;
-    std::unique_ptr<cutefish::base::dbus::Object> m_object;
+    titanium::base::Timer m_idleTimer;
+    titanium::base::dbus::Connection* m_bus = nullptr;
+    std::unique_ptr<titanium::base::dbus::Object> m_object;
     std::unique_ptr<KeepAwake> m_keepAwake;
-    cutefish::base::dbus::PendingCall m_authorization;
+    titanium::base::dbus::PendingCall m_authorization;
     bool m_authorizing = false;
     bool m_running = false;
     std::thread m_thread;

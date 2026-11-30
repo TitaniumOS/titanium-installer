@@ -12,8 +12,8 @@
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
 
-namespace file = cutefish::base::file;
-namespace strings = cutefish::base::strings;
+namespace file = titanium::base::file;
+namespace strings = titanium::base::strings;
 
 static std::string readTrimmed(const std::string& path)
 {

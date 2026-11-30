@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Install Cutefish
-Comment=Install Cutefish on this computer
-Exec=cutefish-installer
+Name=Install Titanium
+Comment=Install Titanium on this computer
+Exec=titanium-installer
 Icon=system-software-install
 Terminal=false
 Categories=System;

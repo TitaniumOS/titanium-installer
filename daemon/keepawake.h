@@ -10,7 +10,7 @@
 class KeepAwake
 {
 public:
-    explicit KeepAwake(cutefish::base::dbus::Connection* bus);
+    explicit KeepAwake(titanium::base::dbus::Connection* bus);
 
     KeepAwake(const KeepAwake&) = delete;
     KeepAwake& operator=(const KeepAwake&) = delete;
@@ -21,8 +21,8 @@ public:
     bool isHeld() const { return m_inhibitor.isValid(); }
 
 private:
-    cutefish::base::dbus::Proxy m_logind;
-    cutefish::base::dbus::PendingCall m_inhibiting;
-    cutefish::base::dbus::UnixFd m_inhibitor;
+    titanium::base::dbus::Proxy m_logind;
+    titanium::base::dbus::PendingCall m_inhibiting;
+    titanium::base::dbus::UnixFd m_inhibitor;
     bool m_wanted = false;
 };

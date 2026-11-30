@@ -8,9 +8,9 @@
 #include <algorithm>
 #include <set>
 
-namespace dbus = cutefish::base::dbus;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
+namespace dbus = titanium::base::dbus;
+using titanium::i18n::format;
+using titanium::i18n::tr;
 
 static constexpr char kBiosBootType[] = "21686148-6449-6e6f-744e-656564454649";
 
