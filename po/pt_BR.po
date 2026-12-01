@@ -157,8 +157,8 @@ msgid "The installer and the installed system use this language."
 msgstr "O instalador e o sistema instalado usam este idioma."
 
 #: src/pages.cpp
-msgid "Welcome to Titanium"
-msgstr "Bem-vindo ao Titanium"
+msgid "Welcome"
+msgstr "Bem-vindo"
 
 #: src/pages.cpp
 msgid "Try Titanium without changing your computer, or install it now."
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Tudo o que estiver em {partitions} será apagado. Não é possível desfazer esta ação."
 
 #: src/pages.cpp
-msgid "Installing Titanium"
-msgstr "Instalando o Titanium"
+msgid "Installing…"
+msgstr "Instalando…"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."

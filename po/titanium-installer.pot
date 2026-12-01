@@ -157,7 +157,7 @@ msgid "The installer and the installed system use this language."
 msgstr ""
 
 #: src/pages.cpp
-msgid "Welcome to Titanium"
+msgid "Welcome"
 msgstr ""
 
 #: src/pages.cpp
@@ -289,7 +289,7 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr ""
 
 #: src/pages.cpp
-msgid "Installing Titanium"
+msgid "Installing…"
 msgstr ""
 
 #: src/pages.cpp

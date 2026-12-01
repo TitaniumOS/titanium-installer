@@ -157,8 +157,8 @@ msgid "The installer and the installed system use this language."
 msgstr "설치 프로그램과 설치된 시스템에서 이 언어를 사용합니다."
 
 #: src/pages.cpp
-msgid "Welcome to Titanium"
-msgstr "Titanium에 오신 것을 환영합니다"
+msgid "Welcome"
+msgstr "환영합니다"
 
 #: src/pages.cpp
 msgid "Try Titanium without changing your computer, or install it now."
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "{partitions}의 모든 내용이 지워집니다. 이 작업은 되돌릴 수 없습니다."
 
 #: src/pages.cpp
-msgid "Installing Titanium"
-msgstr "Titanium 설치 중"
+msgid "Installing…"
+msgstr "설치 중…"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."

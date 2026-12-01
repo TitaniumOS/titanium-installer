@@ -28,8 +28,11 @@ using titanium::i18n::format;
 using titanium::i18n::tr;
 namespace strings = titanium::base::strings;
 
-static constexpr double kLogoWidth = 168;
-static constexpr double kLogoHeight = 78;
+// The Titanium wordmark above the welcome and progress headings: a wide
+// wordmark that already reads "Titanium", so the headings under it need not
+// repeat the name.
+static constexpr double kWordmarkWidth = 240;
+static constexpr double kWordmarkHeight = 33;
 // Half a row at a list's end says that it scrolls.
 static constexpr double kLanguageRowsShown = 5.5;
 static constexpr double kTallRowsShown = 3.5;
@@ -192,8 +195,8 @@ void LanguagePage::layoutContent()
 WelcomePage::WelcomePage()
     : Page(Kind::Hero)
 {
-    setIcon(std::make_unique<Picture>(dataPath("logo.svg")), kLogoWidth, kLogoHeight);
-    setTitle(tr("Welcome to Titanium"));
+    setIcon(std::make_unique<Picture>(wordmarkPath()), kWordmarkWidth, kWordmarkHeight);
+    setTitle(tr("Welcome"));
     setSubtitle(tr("Try Titanium without changing your computer, or install it now."));
 }
 
@@ -945,8 +948,8 @@ void SummaryPage::layoutContent()
 ProgressPage::ProgressPage()
     : Page(Kind::Hero)
 {
-    setIcon(std::make_unique<Picture>(dataPath("logo.svg")), kLogoWidth, kLogoHeight);
-    setTitle(tr("Installing Titanium"));
+    setIcon(std::make_unique<Picture>(wordmarkPath()), kWordmarkWidth, kWordmarkHeight);
+    setTitle(tr("Installing…"));
     m_bar = content()->addChild<ProgressBar>();
     m_stageText = addLabel(content(), {}, 13);
     m_stageText->setTextAlignment(Label::TextAlignment::Center);

@@ -157,8 +157,8 @@ msgid "The installer and the installed system use this language."
 msgstr "Pemasang dan sistem yang dipasang menggunakan bahasa ini."
 
 #: src/pages.cpp
-msgid "Welcome to Titanium"
-msgstr "Selamat Datang ke Titanium"
+msgid "Welcome"
+msgstr "Selamat Datang"
 
 #: src/pages.cpp
 msgid "Try Titanium without changing your computer, or install it now."
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Semua kandungan pada {partitions} akan dipadam. Tindakan ini tidak boleh dibuat asal."
 
 #: src/pages.cpp
-msgid "Installing Titanium"
-msgstr "Memasang Titanium"
+msgid "Installing…"
+msgstr "Memasang…"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."

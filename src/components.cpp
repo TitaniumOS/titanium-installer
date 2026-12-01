@@ -36,6 +36,7 @@ static constexpr double kCalloutSignGap = 10;
 // How far the cards' fill stands off the window's, of the theme's own step.
 static constexpr double kCardTint = 0.6;
 static constexpr char kAccountPictures[] = "/usr/share/titanium/avatars";
+static constexpr char kWordmark[] = "/usr/share/titanium/wordmark.png";
 static constexpr char kWarningSign[] =
         "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 24 24\">"
         "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10.27 3.9a2 2 0 0 1 3.46 0l8 13.9A2 2 0 0 1 20 20.8H4"
@@ -56,6 +57,11 @@ std::string dataPath(const std::string& name)
 void setDataDirectory(std::string directory)
 {
     dataDirectory() = std::move(directory);
+}
+
+std::string wordmarkPath()
+{
+    return kWordmark;
 }
 
 std::vector<std::string> accountPictures()
@@ -96,14 +102,33 @@ Color cardColor()
 }
 
 Picture::Picture(std::string path)
-    : m_path(std::move(path))
+    : m_image(titanium::ui::Image::fromFile(path))
 {
 }
 
+// Fitted whole into the view and centred on the device pixels the theme's
+// own fills snap to, so the picture's edges stay sharp at fractional scales.
+// The pixels are decoded once, at construction; the toolkit uploads and
+// caches the copy it draws by where the pixels are.
 void Picture::paint(Painter& painter)
 {
-    if (!m_path.empty())
-        painter.drawSvg(m_path, localRect());
+    if (m_image.isNull())
+        return;
+    const RectF bounds = localRect();
+    const Rect device = painter.snappedRect(bounds);
+    if (device.width <= 0 || device.height <= 0)
+        return;
+    const double fit = std::min(double(device.width) / m_image.width(),
+                                double(device.height) / m_image.height());
+    const double width = m_image.width() * fit;
+    const double height = m_image.height() * fit;
+    const Rect fitted{int(std::lround(device.x + (device.width - width) / 2)),
+                      int(std::lround(device.y + (device.height - height) / 2)),
+                      int(std::lround(width)), int(std::lround(height))};
+    const double scale = painter.scale();
+    const PointF offset = painter.offset();
+    painter.drawImage(m_image, {fitted.x / scale - offset.x, fitted.y / scale - offset.y,
+                                fitted.width / scale, fitted.height / scale});
 }
 
 void Card::setRowSeparators(double rowHeight)

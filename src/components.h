@@ -35,9 +35,14 @@ inline constexpr double kCardInset = 4;
 // From a card's edges to the text and pictures on it.
 inline constexpr double kCardPadding = 20;
 
-// The path of one of the installer's own files, such as "logo.svg".
+// The path of one of the installer's own files, such as
+// "titanium-installer-autostart.desktop".
 std::string dataPath(const std::string& name);
 void setDataDirectory(std::string directory);
+
+// The Titanium wordmark, the OS identity every program shares; packaged by
+// titanium-release at /usr/share/titanium/wordmark.png.
+std::string wordmarkPath();
 
 // The account pictures the system comes with, by path and in order.
 std::vector<std::string> accountPictures();
@@ -49,7 +54,8 @@ titanium::ui::Label* addLabel(titanium::ui::View* parent, std::string text, doub
 // The fill of cards and fields on the window's second background.
 titanium::ui::Color cardColor();
 
-// An SVG drawn to fill the view, its shape kept.
+// A raster picture, decoded once when it is created and drawn to fit the
+// view, its shape kept.
 class Picture : public titanium::ui::View
 {
 public:
@@ -59,7 +65,7 @@ protected:
     void paint(titanium::ui::Painter& painter) override;
 
 private:
-    std::string m_path;
+    titanium::ui::Image m_image;
 };
 
 // A plate of cardColor() on the window, the rows of a list or a form on it.
